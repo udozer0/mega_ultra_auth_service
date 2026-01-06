@@ -1,0 +1,121 @@
+Start testing: Jan 06 18:09 MSK
+----------------------------------------------------------
+1/1 Testing: auth_service_tests
+1/1 Test: auth_service_tests
+Command: "/home/udozer/test_try_auth_with_windsurf/build_tests/auth_service_tests"
+Directory: /home/udozer/test_try_auth_with_windsurf/build_tests
+"auth_service_tests" start time: Jan 06 18:09 MSK
+Output:
+----------------------------------------------------------
+Running main() from /home/udozer/test_try_auth_with_windsurf/build_tests/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 34 tests from 9 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from AccessGuardTest
+[ RUN      ] AccessGuardTest.TokenVersionMismatch_ReturnsInvalidAccess
+[       OK ] AccessGuardTest.TokenVersionMismatch_ReturnsInvalidAccess (0 ms)
+[----------] 1 test from AccessGuardTest (0 ms total)
+
+[----------] 5 tests from LoginServiceTest
+[ RUN      ] LoginServiceTest.InvalidRequest_WhenNoIdentifier
+[       OK ] LoginServiceTest.InvalidRequest_WhenNoIdentifier (0 ms)
+[ RUN      ] LoginServiceTest.InvalidCredentials_WhenUserNotFound
+[       OK ] LoginServiceTest.InvalidCredentials_WhenUserNotFound (0 ms)
+[ RUN      ] LoginServiceTest.EmailNotVerified_WhenEmailLoginAndNotVerified
+[       OK ] LoginServiceTest.EmailNotVerified_WhenEmailLoginAndNotVerified (0 ms)
+[ RUN      ] LoginServiceTest.Locked_WhenThirdFailedAttemptTriggersLock
+[       OK ] LoginServiceTest.Locked_WhenThirdFailedAttemptTriggersLock (0 ms)
+[ RUN      ] LoginServiceTest.Success_ResetsAuthState_RevokesDeviceSessions_CreatesSession_ReturnsTokens
+[       OK ] LoginServiceTest.Success_ResetsAuthState_RevokesDeviceSessions_CreatesSession_ReturnsTokens (0 ms)
+[----------] 5 tests from LoginServiceTest (0 ms total)
+
+[----------] 3 tests from RefreshServiceTest
+[ RUN      ] RefreshServiceTest.InvalidRequest_WhenEmptyToken
+[       OK ] RefreshServiceTest.InvalidRequest_WhenEmptyToken (0 ms)
+[ RUN      ] RefreshServiceTest.InvalidRefresh_WhenNoActiveSession
+[       OK ] RefreshServiceTest.InvalidRefresh_WhenNoActiveSession (0 ms)
+[ RUN      ] RefreshServiceTest.Success_Rotation_CreatesNewSession_RevokesOld_ReturnsNewTokens
+[       OK ] RefreshServiceTest.Success_Rotation_CreatesNewSession_RevokesOld_ReturnsNewTokens (0 ms)
+[----------] 3 tests from RefreshServiceTest (0 ms total)
+
+[----------] 3 tests from LogoutServiceTest
+[ RUN      ] LogoutServiceTest.InvalidRequest_WhenEmptyToken
+[       OK ] LogoutServiceTest.InvalidRequest_WhenEmptyToken (0 ms)
+[ RUN      ] LogoutServiceTest.Idempotent_WhenSessionNotFound
+[       OK ] LogoutServiceTest.Idempotent_WhenSessionNotFound (0 ms)
+[ RUN      ] LogoutServiceTest.RevokesActiveSession
+[       OK ] LogoutServiceTest.RevokesActiveSession (0 ms)
+[----------] 3 tests from LogoutServiceTest (0 ms total)
+
+[----------] 4 tests from SessionManagementServiceTest
+[ RUN      ] SessionManagementServiceTest.ListSessions_ReturnsActiveSessions
+[       OK ] SessionManagementServiceTest.ListSessions_ReturnsActiveSessions (0 ms)
+[ RUN      ] SessionManagementServiceTest.LogoutOthers_CallsRevokeAllExcept
+[       OK ] SessionManagementServiceTest.LogoutOthers_CallsRevokeAllExcept (0 ms)
+[ RUN      ] SessionManagementServiceTest.RevokeSession_CallsRevokeById
+[       OK ] SessionManagementServiceTest.RevokeSession_CallsRevokeById (0 ms)
+[ RUN      ] SessionManagementServiceTest.RefreshOfRevokedSession_ReturnsInvalidRefresh
+[       OK ] SessionManagementServiceTest.RefreshOfRevokedSession_ReturnsInvalidRefresh (0 ms)
+[----------] 4 tests from SessionManagementServiceTest (0 ms total)
+
+[----------] 4 tests from EmailBindServiceTest
+[ RUN      ] EmailBindServiceTest.StartBind_EmailAlreadyRegistered_Returns409
+[       OK ] EmailBindServiceTest.StartBind_EmailAlreadyRegistered_Returns409 (0 ms)
+[ RUN      ] EmailBindServiceTest.StartBind_Success_CreatesTokenAndOutbox
+20260106 15:09:01.609473 UTC 888691 INFO  Email bind token for new@example.com: raw - EmailBindService.cpp:83
+[       OK ] EmailBindServiceTest.StartBind_Success_CreatesTokenAndOutbox (0 ms)
+[ RUN      ] EmailBindServiceTest.ConfirmBind_InvalidToken_ReturnsInvalidOrExpired
+[       OK ] EmailBindServiceTest.ConfirmBind_InvalidToken_ReturnsInvalidOrExpired (0 ms)
+[ RUN      ] EmailBindServiceTest.ConfirmBind_Success_SetsEmailAndMarksUsed
+[       OK ] EmailBindServiceTest.ConfirmBind_Success_SetsEmailAndMarksUsed (0 ms)
+[----------] 4 tests from EmailBindServiceTest (0 ms total)
+
+[----------] 4 tests from PasswordResetServiceTest
+[ RUN      ] PasswordResetServiceTest.Forgot_NonExistingEmail_DoesNothing
+[       OK ] PasswordResetServiceTest.Forgot_NonExistingEmail_DoesNothing (0 ms)
+[ RUN      ] PasswordResetServiceTest.Forgot_ExistingEmail_CreatesTokenAndOutbox
+20260106 15:09:01.609835 UTC 888691 INFO  Password reset token for u@e.com: raw - PasswordResetService.cpp:97
+[       OK ] PasswordResetServiceTest.Forgot_ExistingEmail_CreatesTokenAndOutbox (0 ms)
+[ RUN      ] PasswordResetServiceTest.Reset_InvalidToken_ReturnsInvalidOrExpired
+[       OK ] PasswordResetServiceTest.Reset_InvalidToken_ReturnsInvalidOrExpired (0 ms)
+[ RUN      ] PasswordResetServiceTest.Reset_Success_UpdatesAndRevokes
+[       OK ] PasswordResetServiceTest.Reset_Success_UpdatesAndRevokes (66 ms)
+[----------] 4 tests from PasswordResetServiceTest (66 ms total)
+
+[----------] 3 tests from PasswordChangeServiceTest
+[ RUN      ] PasswordChangeServiceTest.WeakPassword_NoSideEffects
+[       OK ] PasswordChangeServiceTest.WeakPassword_NoSideEffects (0 ms)
+[ RUN      ] PasswordChangeServiceTest.InvalidCurrentPassword_NoSideEffects
+[       OK ] PasswordChangeServiceTest.InvalidCurrentPassword_NoSideEffects (0 ms)
+[ RUN      ] PasswordChangeServiceTest.Success_RevokesAndBumpsAndReturnsNewTokens
+[       OK ] PasswordChangeServiceTest.Success_RevokesAndBumpsAndReturnsNewTokens (63 ms)
+[----------] 3 tests from PasswordChangeServiceTest (63 ms total)
+
+[----------] 7 tests from DeviceLoginServiceTest
+[ RUN      ] DeviceLoginServiceTest.Start_CreatesPendingAndReturnsCode
+[       OK ] DeviceLoginServiceTest.Start_CreatesPendingAndReturnsCode (0 ms)
+[ RUN      ] DeviceLoginServiceTest.Approve_HappyPath
+[       OK ] DeviceLoginServiceTest.Approve_HappyPath (0 ms)
+[ RUN      ] DeviceLoginServiceTest.Approve_WrongCode_ReturnsInvalidOrExpired
+[       OK ] DeviceLoginServiceTest.Approve_WrongCode_ReturnsInvalidOrExpired (0 ms)
+[ RUN      ] DeviceLoginServiceTest.Poll_Pending
+[       OK ] DeviceLoginServiceTest.Poll_Pending (0 ms)
+[ RUN      ] DeviceLoginServiceTest.Poll_Approved_IssuesTokensAndConsumes
+[       OK ] DeviceLoginServiceTest.Poll_Approved_IssuesTokensAndConsumes (0 ms)
+[ RUN      ] DeviceLoginServiceTest.Poll_Consumed_ReturnsInvalidOrExpired
+[       OK ] DeviceLoginServiceTest.Poll_Consumed_ReturnsInvalidOrExpired (0 ms)
+[ RUN      ] DeviceLoginServiceTest.Poll_Expired_ReturnsInvalidOrExpired
+[       OK ] DeviceLoginServiceTest.Poll_Expired_ReturnsInvalidOrExpired (0 ms)
+[----------] 7 tests from DeviceLoginServiceTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 34 tests from 9 test suites ran. (133 ms total)
+[  PASSED  ] 34 tests.
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"auth_service_tests" end time: Jan 06 18:09 MSK
+"auth_service_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Jan 06 18:09 MSK
